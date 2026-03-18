@@ -22,7 +22,7 @@ namespace SimpleClicker
 
         private int _clickCount = 0;
         private Random _random = new Random();
-
+        private Button _resetButton;
         public MainForm()
         {
            
@@ -65,12 +65,21 @@ namespace SimpleClicker
                 ForeColor = Color.Red,
                 Visible = false
             };
+            _resetButton = new Button
+            {
+                Text = "Сброс",
+                Location = new Point(230, 110),
+                Size = new Size(60, 30),
+                BackColor = Color.LightCoral
+            };
             Controls.Add(_counterLabel);
             Controls.Add(_colorfulCheckBox);
             Controls.Add(_clickButton);
             Controls.Add(_surpriseLabel);
+            Controls.Add(_resetButton);
             _clickButton.Click += (sender, e) =>
             {
+
                 _clickCount++;
                 _counterLabel.Text = $"Кликов: {_clickCount}";
 
@@ -87,6 +96,12 @@ namespace SimpleClicker
                     _surpriseLabel.Visible = true;
 
                 }
+            };
+            _resetButton.Click += (sender, e) =>
+            {
+                _clickCount = 0;
+                _counterLabel.Text = "Кликов: 0";
+                _counterLabel.ForeColor = Color.DarkBlue;
             };
         }
     }
